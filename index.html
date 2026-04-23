@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>库存健康度诊断驾驶舱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="dashboard" class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>库存健康度诊断驾驶舱</h1>
+        <p>Residence Supply 对标 | Shopify 数据源 | Miami 仓</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="exportBtn" class="export-btn">导出 PNG</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="card kpi-card">
+        <span class="label">总库存货值</span>
+        <strong id="kpiTotalInventoryValue">$0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span class="label">呆滞货值</span>
+        <strong id="kpiDeadStockValue">$0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span class="label">动销率</span>
+        <strong id="kpiSellThroughRate">0%</strong>
+      </article>
+      <article class="card kpi-card">
+        <span class="label">断货风险SKU数</span>
+        <strong id="kpiStockoutRiskSkuCount">0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span class="label">库存周转天数</span>
+        <strong id="kpiInventoryTurnoverDays">0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span class="label">GMROI</span>
+        <strong id="kpiGmroi">0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span class="label">缺货率</span>
+        <strong id="kpiBackorderRate">0%</strong>
+      </article>
+    </section>
+
+    <section class="card metric-note-panel">
+      <div class="panel-head">
+        <h2>指标口径备注</h2>
+      </div>
+      <div id="metricNotes" class="metric-notes"></div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>库存结构环形图（库龄）</h2>
+        </div>
+        <div id="agePieChart" class="chart"></div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>销售速度 vs 库存水位双轴组合图</h2>
+        </div>
+        <div id="dualAxisChart" class="chart"></div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>断货预警明细</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>品类</th>
+                <th>在手库存</th>
+                <th>日均销量</th>
+                <th>交期</th>
+                <th>可售天数</th>
+                <th>状态</th>
+                <th>状态颜色</th>
+                <th>建议补货量</th>
+              </tr>
+            </thead>
+            <tbody id="warningTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>ABC 分类 + GMROI 诊断</h2>
+        </div>
+        <div class="table-wrap abc-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>类别</th>
+                <th>SKU数</th>
+                <th>SKU占比</th>
+                <th>销售贡献</th>
+                <th>平均GMROI</th>
+                <th>策略</th>
+              </tr>
+            </thead>
+            <tbody id="abcTableBody"></tbody>
+          </table>
+        </div>
+        <div id="gmroiCards" class="gmroi-grid"></div>
+        <div id="adviceCards" class="advice-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
